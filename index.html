@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Área de Construcción y Topografía | UCSC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <style>
+    :root {
+      --ucsc-red: #c8102e;
+      --ucsc-red-dark: #9b0b21;
+      --ucsc-red-hover: #b00d27;
+      --ucsc-red-light: #fff0f2;
+      --text-main: #111827;
+      --text-muted: #4b5563;
+      --border-color: #e5e7eb;
+      --white: #ffffff;
+      --bg-page: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Strip Institucional */
+    .top-strip {
+      background-color: var(--ucsc-red-dark);
+      color: var(--white);
+      font-size: 0.8rem;
+      padding: 6px 0;
+      font-weight: 500;
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .top-strip a {
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0.92;
+      transition: opacity 0.2s;
+    }
+
+    .top-strip a:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    /* Navbar Principal */
+    .navbar {
+      background-color: var(--white);
+      border-bottom: 3px solid var(--ucsc-red);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 10px 0;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .official-logo-img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 36px;
+      background-color: var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .nav-titles {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nav-titles h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-titles span {
+      font-size: 0.8rem;
+      color: var(--ucsc-red);
+      font-weight: 600;
+      display: block;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px 16px;
+    }
+
+    .content-card {
+      background: var(--white);
+      max-width: 840px;
+      width: 100%;
+      border-left: 8px solid var(--ucsc-red);
+      padding: 36px 32px 40px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      border-radius: 0 16px 16px 0;
+      border-top: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-header-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 28px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-header-title i {
+      color: var(--ucsc-red);
+    }
+
+    /* Profiles List */
+    .profiles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .profile-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .profile-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    /* Photo Box */
+    .photo-box {
+      flex-shrink: 0;
+      width: 135px;
+      text-align: center;
+    }
+
+    .photo-img {
+      width: 135px;
+      height: 135px;
+      border-radius: 16px;
+      object-fit: cover;
+      display: block;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      background-color: #f1f5f9;
+      border: 2px solid var(--white);
+      outline: 1px solid var(--border-color);
+      transition: transform 0.2s ease;
+      margin: 0 auto;
+    }
+
+    .photo-box a:hover .photo-img {
+      transform: scale(1.03);
+    }
+
+    .photo-box a:active .photo-img {
+      transform: scale(0.98);
+    }
+
+    /* Text & Information */
+    .profile-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .profile-role {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #222222;
+      margin-bottom: 8px;
+    }
+
+    .program-list {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    .program-list li {
+      font-size: 1rem;
+      color: #333333;
+      line-height: 1.5;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .program-list li::before {
+      content: "•";
+      color: var(--ucsc-red);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .academic-note {
+      font-size: 1.02rem;
+      color: #333333;
+      margin-bottom: 16px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    /* Call to Action Container */
+    .contact-cta-wrapper {
+      background-color: #fafbfc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .contact-cta-wrapper:hover {
+      border-color: var(--ucsc-red);
+      background-color: #fff9fa;
+    }
+
+    .contact-prompt-label {
+      font-size: 0.88rem;
+      color: var(--ucsc-red-dark);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Botones de acción */
+    .contact-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-mail {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--ucsc-red) 0%, var(--ucsc-red-dark) 100%);
+      color: var(--white);
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(200, 16, 46, 0.22);
+      cursor: pointer;
+      min-height: 46px;
+      word-break: break-all;
+    }
+
+    .btn-mail .click-badge {
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-mail:hover {
+      background: linear-gradient(135deg, #d81636 0%, #ad0d26 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(200, 16, 46, 0.35);
+      color: var(--white);
+    }
+
+    .btn-mail:active {
+      transform: scale(0.98);
+    }
+
+    .btn-copy-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: var(--white);
+      color: #334155;
+      border: 1.5px solid #cbd5e1;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 46px;
+      white-space: nowrap;
+    }
+
+    .btn-copy-email:hover {
+      border-color: var(--ucsc-red);
+      color: var(--ucsc-red);
+      background-color: var(--ucsc-red-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-copy-email:active {
+      transform: scale(0.98);
+      background-color: #fee2e2;
+    }
+
+    .btn-hint {
+      display: block;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      border: 1.5px solid var(--ucsc-red);
+      z-index: 1000;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--white);
+      border-top: 1px solid var(--border-color);
+      padding: 16px 12px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================
+       OPTIMIZACIONES EXCLUSIVAS PARA MÓVILES (SMARTPHONES)
+       ========================================================= */
+    @media (max-width: 640px) {
+      body {
+        background-color: #f1f5f9;
+      }
+
+      .top-strip {
+        font-size: 0.72rem;
+        padding: 4px 0;
+      }
+
+      .nav-container {
+        padding: 0 12px;
+      }
+
+      .official-logo-img {
+        height: 36px;
+      }
+
+      .brand-divider {
+        height: 28px;
+        margin: 0 -4px;
+      }
+
+      .nav-titles h1 {
+        font-size: 0.92rem;
+      }
+
+      .nav-titles span {
+        font-size: 0.72rem;
+      }
+
+      main {
+        padding: 14px 10px 24px;
+      }
+
+      .content-card {
+        padding: 20px 14px;
+        border-left-width: 5px;
+        border-radius: 12px;
+      }
+
+      .card-header-title {
+        font-size: 1.12rem;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+      }
+
+      .profiles-list {
+        gap: 28px;
+      }
+
+      .profile-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+        padding-bottom: 24px;
+      }
+
+      .photo-box {
+        width: 100%;
+      }
+
+      .photo-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 20px;
+      }
+
+      .profile-info {
+        width: 100%;
+      }
+
+      .profile-name {
+        font-size: 1.22rem;
+      }
+
+      .profile-role {
+        font-size: 0.98rem;
+      }
+
+      .program-list {
+        text-align: left;
+        display: inline-block;
+        margin: 0 auto 14px;
+      }
+
+      .program-list li {
+        font-size: 0.95rem;
+      }
+
+      .academic-note {
+        font-size: 0.95rem;
+        text-align: center;
+      }
+
+      .contact-cta-wrapper {
+        padding: 12px 10px;
+        text-align: center;
+      }
+
+      .contact-prompt-label {
+        justify-content: center;
+        font-size: 0.84rem;
+        margin-bottom: 10px;
+      }
+
+      .contact-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .btn-mail,
+      .btn-copy-email {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.9rem;
+        padding: 13px 14px;
+      }
+
+      .btn-hint {
+        font-size: 0.74rem;
+        text-align: center;
+      }
+
+      .toast-msg {
+        width: 90%;
+        font-size: 0.82rem;
+        padding: 10px 16px;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Strip -->
+  <div class="top-strip">
+    <div class="nav-container">
+      <div>Universidad Católica de la Santísima Concepción</div>
+      <a href="https://www.ucsc.cl" target="_blank" rel="noopener">www.ucsc.cl</a>
+    </div>
+  </div>
+
+  <!-- Navbar con Logo Oficial UCSC -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <img src="assets/images/logo_ucsc.png" alt="Logo Oficial UCSC" class="official-logo-img">
+        <div class="brand-divider"></div>
+        <div class="nav-titles">
+          <h1>Área de Construcción y Topografía</h1>
+          <span>Facultad de Ingeniería / Instituto Tecnológico</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <div class="content-card">
+      <h2 class="card-header-title">
+        <i class="fa-solid fa-address-book"></i> Contacto Académico y Admisión
+      </h2>
+
+      <div class="profiles-list">
+
+        <!-- PERFIL 1: Diego Navarrete Méndez -->
+        <div class="profile-item">
+          <div class="photo-box">
+            <a href="mailto:danavarrete@ucsc.cl?subject=Consulta%20de%20Informaci%C3%B3n%20/%20Matr%C3%ADcula%20-%20UCSC" title="Toca para enviar correo a Diego Navarrete">
+              <img src="assets/images/diego_navarrete.png" alt="Sr. Diego Navarrete Méndez" class="photo-img">
+            </a>
+          </div>
+          <div class="profile-info">
+            <h3 class="profile-name">Sr. Diego Navarrete Méndez</h3>
+            <div class="profile-role">Jefe de carrera de:</div>
+            <ul class="program-list">
+              <li>Tec. En Topografía</li>
+              <li>Tec. En Construcción</li>
+              <li>PCE Construcción Civil</li>
+            </ul>
+
+            <div class="contact-cta-wrapper">
+              <div class="contact-prompt-label">
+                <i class="fa-solid fa-circle-arrow-right"></i> Para más información o matrícula contactar a:
+              </div>
+
+              <div class="contact-actions">
+                <a href="mailto:danavarrete@ucsc.cl?subject=Consulta%20de%20Informaci%C3%B3n%20/%20Matr%C3%ADcula%20-%20UCSC&body=Estimado%20Sr.%20Diego%20Navarrete%20M%C3%A9ndez,%0A%0AMe%20gustar%C3%ADa%20solicitar%20m%C3%A1s%20informaci%C3%B3n%20respecto%20a%20matr%C3%ADcula%20y%20admisi%C3%B3n%20para:%0A-%20(Indicar%20carrera:%20Topograf%C3%ADa%20/%20Construcci%C3%B3n%20/%20PCE%20Construcci%C3%B3n%20Civil)%0A%0AMis%20datos:%0ANombre:%0ATel%C3%A9fono:%0AConsulta:%0A%0AMuchas%20gracias." class="btn-mail" title="Toca para redactar correo">
+                  <i class="fa-solid fa-envelope"></i>
+                  <span>danavarrete@ucsc.cl</span>
+                  <span class="click-badge"><i class="fa-solid fa-hand-pointer"></i> Clic aquí</span>
+                </a>
+                <button type="button" class="btn-copy-email" onclick="copyEmail('danavarrete@ucsc.cl')" title="Copiar dirección al portapapeles">
+                  <i class="fa-regular fa-copy"></i> Copiar Correo
+                </button>
+              </div>
+              <span class="btn-hint"><i class="fa-regular fa-hand-pointer"></i> Toca el botón rojo para abrir tu correo o presiona "Copiar Correo".</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PERFIL 2: Damián González -->
+        <div class="profile-item">
+          <div class="photo-box">
+            <a href="mailto:bgonzalez@ucsc.cl?subject=Consulta%20Acad%C3%A9mica%20-%20%C3%81rea%20Construcci%C3%B3n%20UCSC" title="Toca para enviar correo a Damián González">
+              <img src="assets/images/damian_gonzalez.png" alt="Sr. Damián González" class="photo-img">
+            </a>
+          </div>
+          <div class="profile-info">
+            <h3 class="profile-name">Sr. Damián González</h3>
+            <p class="academic-note">Académico del área construcción</p>
+
+            <div class="contact-cta-wrapper">
+              <div class="contact-prompt-label">
+                <i class="fa-solid fa-circle-arrow-right"></i> Para más información o consultas contactar a:
+              </div>
+
+              <div class="contact-actions">
+                <a href="mailto:bgonzalez@ucsc.cl?subject=Consulta%20Acad%C3%A9mica%20-%20%C3%81rea%20Construcci%C3%B3n%20UCSC&body=Estimado%20Sr.%20Dami%C3%A1n%20Gonz%C3%A1lez,%0A%0AMe%20gustar%C3%ADa%20hacerle%20la%20siguiente%20consulta%20respecto%20al%20%C3%A1rea%20de%20construcci%C3%B3n:%0A%0AMis%20datos:%0ANombre:%0ATel%C3%A9fono:%0AConsulta:%0A%0AMuchas%20gracias." class="btn-mail" title="Toca para redactar correo">
+                  <i class="fa-solid fa-envelope"></i>
+                  <span>bgonzalez@ucsc.cl</span>
+                  <span class="click-badge"><i class="fa-solid fa-hand-pointer"></i> Clic aquí</span>
+                </a>
+                <button type="button" class="btn-copy-email" onclick="copyEmail('bgonzalez@ucsc.cl')" title="Copiar dirección al portapapeles">
+                  <i class="fa-regular fa-copy"></i> Copiar Correo
+                </button>
+              </div>
+              <span class="btn-hint"><i class="fa-regular fa-hand-pointer"></i> Toca el botón rojo para abrir tu correo o presiona "Copiar Correo".</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    Universidad Católica de la Santísima Concepción &copy; <span id="year"></span>
+  </footer>
+
+  <div id="toast" class="toast-msg">
+    <i class="fa-solid fa-check-circle" style="color: #22c55e; margin-right: 6px;"></i>
+    <span id="toastText">Correo copiado</span>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function copyEmail(email) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(() => {
+          showToast('Correo copiado: ' + email);
+        }).catch(() => {
+          fallbackCopy(email);
+        });
+      } else {
+        fallbackCopy(email);
+      }
+    }
+
+    function fallbackCopy(email) {
+      const temp = document.createElement('textarea');
+      temp.value = email;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.focus();
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Correo copiado: ' + email);
+      } catch (err) {
+        showToast('Correo: ' + email);
+      }
+      document.body.removeChild(temp);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = msg;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
